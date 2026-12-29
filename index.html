@@ -5,63 +5,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fin-Woo · Inwoo Tae</title>
 <meta name="description" content="Inwoo Tae at UNIST. Research on financial networks, machine learning calibration and portfolio decisions.">
-<meta name="theme-color" content="#fafbf8">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006551'/%3E%3Cpath d='M14 32H50' stroke='white' stroke-width='4'/%3E%3Cg fill='white'%3E%3Ccircle cx='15' cy='32' r='7'/%3E%3Ccircle cx='49' cy='32' r='7'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="main.js?v=2" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11.3 11.3 0 0 0-3.57 22c.57.1.77-.25.77-.54v-2.11c-3.15.68-3.81-1.34-3.81-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.7.08-.7 1.13.08 1.73 1.17 1.73 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.71-1.51-2.51-.29-5.15-1.25-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.5-1.44.11-3 0 0 .96-.31 3.12 1.16a10.8 10.8 0 0 1 5.69 0C17.05 5.32 18 5.63 18 5.63c.62 1.56.23 2.72.11 3 .74.79 1.17 1.8 1.17 3.04 0 4.35-2.65 5.3-5.17 5.58.4.35.76 1.03.76 2.09v3.12c0 .29.2.65.78.54A11.3 11.3 0 0 0 12 1Z"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.4A9.6 9.6 0 0 1 9.6 3 9.5 9.5 0 1 0 21 14.4Z"/></symbol>
-<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
 </svg>
-<header class="wrap">
-<a class="logo" href="#top" aria-label="Fin-Woo home">Fin<span class="dash"></span>Woo</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#papers">Publications</a><a href="#contact">Contact</a>
-<button id="theme" aria-label="Use dark theme"><svg class="icon"><use href="#moon"/></svg></button></nav>
+<header>
+  <a class="logo" href="#top" aria-label="Fin-Woo home">Fin<span class="dash"></span>Woo</a>
+  <nav aria-label="Contact and profiles">
+    <a href="mailto:vitainu0104@unist.ac.kr"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+    <a href="https://github.com/inu0104"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+    <a href="https://dblp.org/pid/388/3494.html"><svg aria-hidden="true"><use href="#book"/></svg>DBLP</a>
+  </nav>
 </header>
-<main class="wrap">
-<section id="about">
-<div class="intro">
-<div class="affil"><span class="emblem" aria-hidden="true"></span>UNIST &nbsp; / &nbsp; Financial Engineering Lab</div>
-<h1>Inwoo <em>Tae</em><span>.</span></h1>
-<p>I'm a PhD student in Industrial Engineering at <a href="https://www.unist.ac.kr/">UNIST</a>, advised by Prof. <a href="https://felab-unist.github.io/">Yongjae Lee</a>.</p>
-<p>I study how machine learning can uncover suspicious transactions in financial networks and how to tell when a model’s confidence is justified.</p>
-<div class="social"><a href="mailto:vitainu0104@unist.ac.kr"><svg class="icon"><use href="#mail"/></svg>Email</a>
-<a href="https://github.com/inu0104"><svg class="icon"><use href="#git"/></svg>GitHub</a>
-<a href="https://dblp.org/pid/388/3494.html"><svg class="icon"><use href="#book"/></svg>DBLP</a></div>
-</div>
-<div class="demo" aria-label="Interactive research demonstration">
-<div class="stage">
-<canvas id="graph" role="img" aria-label="Illustrative network of transfers. Select an account to inspect its connections."></canvas>
-<div id="points"></div>
-<div class="readout" hidden><span id="account"></span><span id="amount"></span></div>
-<div id="confidence" hidden><strong>90%</strong> confidence</div>
-</div>
-<div class="bar">
-<div class="seg" aria-label="Demonstration" role="group">
-<button data-mode="0" aria-pressed="true">Split &amp; merge</button>
-<button data-mode="1" aria-pressed="false">Cycle</button>
-<button data-mode="2" aria-pressed="false">Calibration</button>
-</div>
-<button class="pause" aria-label="Pause motion"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
-</div>
-<div class="caption"><span id="hint" aria-live="polite">Select a node to trace transfers</span><span>Synthetic data</span></div>
-<div class="tune" hidden><label>Confidence <input type="range" min="50" max="100" value="90"></label><button id="apply">Calibrate</button></div>
-</div>
-</section>
-<section id="papers">
-<div class="titles"><h2>Selected publications</h2>
-<div id="filters" role="group" aria-label="Filter publications">
-<button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Financial AI">Financial AI</button><button aria-pressed="false" data-filter="Calibration">Calibration</button>
-</div></div>
-<div id="results"></div>
-<noscript><p><a href="https://dblp.org/pid/388/3494.html">See publications on DBLP</a></p></noscript>
-</section>
-<footer id="contact"><div><h2>Get in touch</h2><a href="mailto:vitainu0104@unist.ac.kr">vitainu0104@unist.ac.kr</a></div>
-<div class="end"><span>Inwoo Tae · Ulsan, South Korea</span><a href="#top">Back to top</a></div></footer>
+<main>
+  <section id="about" aria-labelledby="name">
+    <div>
+      <h1 id="name">Inwoo Tae</h1>
+      <p>I’m a PhD student in Industrial Engineering at <a href="https://www.unist.ac.kr/">UNIST</a>. I work with Prof. Yongjae Lee in the <a href="https://felab-unist.github.io/">Financial Engineering Lab</a>.</p>
+      <p>I study how money moves through networks of accounts. My research focuses on detecting money laundering and calibrating the confidence of machine learning models.</p>
+    </div>
+  </section>
+  <figure aria-label="Illustrative financial network">
+    <div class="illustration">
+      <div class="end sent"><span>Sent</span>₩1,000,000</div>
+      <svg id="flow" viewBox="0 0 640 140" role="img" aria-labelledby="flow-title flow-desc" preserveAspectRatio="none">
+        <title id="flow-title">A split-and-merge transaction pattern</title>
+        <desc id="flow-desc">A sender transfers one million won through four accounts. The four amounts of 400,000, 300,000, 200,000 and 100,000 won reach one recipient.</desc>
+      </svg>
+      <div class="amounts" aria-hidden="true"><span>₩400,000</span><span>₩300,000</span><span>₩200,000</span><span>₩100,000</span></div>
+      <div class="end received"><span>Received</span>₩1,000,000</div>
+    </div>
+    <figcaption>One payment, four intermediary accounts. <span>Simulated transfers.</span></figcaption>
+  </figure>
+  <section id="papers" aria-labelledby="publications">
+    <h2 id="publications">Selected publications</h2>
+    <ol>
+      <li>
+        <div class="venue">WSDM <span>2027</span></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2611.06035">TRACK: Multiple Instance Learning for Anti-Money Laundering in Transaction Networks</a></h3>
+          <p class="authors">Seonkyu Lim, <strong>Inwoo Tae</strong>, Gwangui Hong, Jaehoon Lee, Jeongwhan Choi, Taehoon Kim, Min-Soo Kim, Yongjae Lee</p>
+          <div class="resources"><a href="https://arxiv.org/pdf/2611.06035" aria-label="PDF of TRACK: Multiple Instance Learning for Anti-Money Laundering in Transaction Networks">PDF</a><a href="https://arxiv.org/abs/2611.06035">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">NeurIPS <span>2026</span></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2609.32426">HoTS: Homophily-Aware Temperature Scaling for Graph Neural Network Calibration</a></h3>
+          <p class="authors"><strong>Inwoo Tae</strong>, Yoontae Hwang, Yongjae Lee</p>
+          <div class="resources"><a href="https://arxiv.org/pdf/2609.32426" aria-label="PDF of HoTS: Homophily-Aware Temperature Scaling for Graph Neural Network Calibration">PDF</a><a href="https://arxiv.org/abs/2609.32426">arXiv</a><a href="https://github.com/inu0104/HoTS">Code</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">CIKM <span>2026</span></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2608.10406">Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection</a></h3>
+          <p class="authors"><strong>Inwoo Tae</strong>, Yongjae Lee</p>
+          <div class="resources"><a href="https://arxiv.org/pdf/2608.10406" aria-label="PDF of Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection">PDF</a><a href="https://arxiv.org/abs/2608.10406">arXiv</a><a href="https://doi.org/10.1145/3799682.3840940">ACM</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">ICAIF <span>2025</span></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2508.10776">Estimating Covariance for Global Minimum Variance Portfolio: A Decision-Focused Learning Approach</a></h3>
+          <p class="authors">Juchan Kim, <strong>Inwoo Tae</strong>, Yongjae Lee</p>
+          <div class="resources"><a href="https://arxiv.org/pdf/2508.10776" aria-label="PDF of Estimating Covariance for Global Minimum Variance Portfolio: A Decision-Focused Learning Approach">PDF</a><a href="https://arxiv.org/abs/2508.10776">arXiv</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="venue">Preprint <span>2024</span></div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2409.09684">Anatomy of Machines for Markowitz: Decision-Focused Learning for Mean-Variance Portfolio Optimization</a></h3>
+          <p class="authors">Junhyeong Lee, <strong>Inwoo Tae</strong>, Yongjae Lee</p>
+          <div class="resources"><a href="https://arxiv.org/pdf/2409.09684" aria-label="PDF of Anatomy of Machines for Markowitz: Decision-Focused Learning for Mean-Variance Portfolio Optimization">PDF</a><a href="https://arxiv.org/abs/2409.09684">arXiv</a></div>
+        </div>
+      </li>
+    </ol>
+  </section>
 </main>
-</body></html>
+<footer id="contact">
+  <a href="mailto:vitainu0104@unist.ac.kr">vitainu0104@unist.ac.kr</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

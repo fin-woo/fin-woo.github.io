@@ -469,7 +469,9 @@ function splitPanel(w){
  const span=w-space;
  const left=stacked?w:span*.60;
  const right=stacked?w:span*.40;
- const graphH=stacked?Math.min(192,Math.round(w*.52)):Math.min(192,Math.round(153+w*.06));
+ // Use the 660:192 reference ratio while leaving room for labels at narrower widths.
+ const graphH=stacked ? Math.min(192,Math.round(w*.52))
+                      : Math.max(179,Math.min(192,Math.round(w*192/660)));
  const height=stacked?graphH+190:graphH;
  return {stacked,space,left,right,graphH,height};
 }

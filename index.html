@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fin-Woo · Inwoo Tae</title>
+<title>FIn-woo · Inwoo Tae</title>
 <meta name="description" content="Inwoo Tae at UNIST. Research on financial networks, machine learning calibration and portfolio decisions.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23932E50'/%3E%3Cpath d='M14 32H50' stroke='white' stroke-width='4'/%3E%3Cg fill='white'%3E%3Ccircle cx='15' cy='32' r='7'/%3E%3Ccircle cx='49' cy='32' r='7'/%3E%3C/g%3E%3C/svg%3E">
@@ -19,8 +19,9 @@
     document.querySelector('meta[name=theme-color]').content = layout === 'night' ? '#171928' : '#fbf6ed';
   }
 </script>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="main.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=0d5c2d621">
+<script src="main.js?v=2270c89cb" defer></script>
+<noscript><style>.simulation{display:none}</style></noscript>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -29,7 +30,7 @@
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
 </svg>
 <header>
-  <a class="logo" href="#top" aria-label="Fin-Woo home">Fin<span class="dash"></span>Woo</a>
+  <a class="logo" href="#top" aria-label="FIn-woo home"><span class="initial">F</span>In<span class="dash">-</span>woo</a>
   <nav aria-label="Contact and profiles">
     <a href="mailto:vitainu0104@unist.ac.kr"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
     <a href="https://github.com/inu0104"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
@@ -50,21 +51,18 @@
       <p>I study how to detect money laundering in transaction networks and how to make model confidence scores more reliable through calibration.</p>
     </div>
   </section>
-  <figure aria-label="Simulated payment through four accounts">
-    <div class="illustration">
-      <div class="end sent"><span>Sender</span>₩1,000,000</div>
-      <svg id="flow" viewBox="0 0 640 128" role="img" aria-labelledby="flow-title flow-desc" preserveAspectRatio="none">
-        <title id="flow-title">A split-and-merge transaction pattern</title>
-        <desc id="flow-desc">One million won is split across four accounts in amounts of 400,000, 300,000, 200,000 and 100,000 won and reaches a single recipient.</desc>
-        <g class="fallback">
-          <path d="M0 64C130 64 175 16 320 16S510 64 640 64M0 64C130 64 175 48 320 48S510 64 640 64M0 64C130 64 175 80 320 80S510 64 640 64M0 64C130 64 175 112 320 112S510 64 640 64"/>
-        </g>
-      </svg>
-      <div class="amounts" aria-hidden="true"><span>₩400,000</span><span>₩300,000</span><span>₩200,000</span><span>₩100,000</span></div>
-      <div class="end received"><span>Recipient</span>₩1,000,000</div>
-    </div>
-    <figcaption>One payment through four accounts <span>Simulated transfers</span></figcaption>
+  <figure class="simulation" aria-label="Fraud detection and calibration on simulated transactions">
+    <canvas id="scene" tabindex="0" role="slider" aria-label="Logistic calibration strength for a simulated transaction network" aria-describedby="hint" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1">
+    This illustrative model maps log-odds z to (1 − 0.5λ)z + bλ. For this simulation, b is +1.6 for multiple senders and −1.2 for one sender. At a fixed 65% alert threshold A15 rises from 40% to 80.2% and a missed fraud is detected.
+    </canvas>
+    <figcaption>
+     <span id="hint">Simulated data · <span class="wide">Drag across the plot to adjust calibration strength λ. Use ↑ and ↓ to switch accounts.</span><span class="mobile">Slide across the plot to adjust calibration strength.</span></span>
+     <button id="motion" type="button">Pause</button>
+    </figcaption>
   </figure>
+  <noscript>
+    <p>In this simulation, calibration raises the estimated fraud risk for account A15 from 40% to 80.2%, crossing the 65% alert threshold.</p>
+  </noscript>
   <section id="papers" aria-labelledby="publications">
     <h2 id="publications">Selected publications</h2>
     <ol>

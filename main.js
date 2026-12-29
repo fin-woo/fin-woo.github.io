@@ -1,26 +1,15 @@
-(() => {
-  const view = document.documentElement.dataset.layout;
-  if (view === 'folio') {
-    document.querySelector('#papers li').append(document.querySelector('figure'));
-  } else if (view === 'night') {
-    const heading = document.createElement('h2');
-    heading.textContent = 'Research';
-    document.querySelector('.bio').prepend(heading);
-  }
-})();
+// Keep the existing comparison page and the two alternate layout URLs working.
+if (document.documentElement.dataset.layout === "folio") {
+  document.querySelector("#papers li").append(document.querySelector(".experiment"));
+}
 
-// Interactive illustration using simulated transactions and account labels.
+// Transaction network and calibration with simulated data.
 (()=>{
-'use strict';
-const canvas=document.querySelector('#scene'),motionButton=document.querySelector('#motion');
-const view=canvas.getContext('2d',{alpha:false});
-const off=document.createElement('canvas'),pen=off.getContext('2d',{alpha:false});
-const ctx={globalAlpha:1};
-function add(type,hex,...args){
+function emitOp(type,hex,...args){
  const ink='#'+hex.substring(2)+hex.substring(0,2);
  if(type==='T'){
    let [x,y,align,fam,size,bold,str]=args;
-   pen.font=(bold?'700 ':'400 ')+size+'px "'+fam+'",'+(fam==='Segoe UI'?'Arial,sans-serif':'Georgia,serif');
+   pen.font=(bold?'590 ':'400 ')+size+'px "'+fam+'",'+(fam==='DM Sans'?'Arial,sans-serif':'Georgia,serif');
    pen.fillStyle=ink;pen.textAlign=align;pen.textBaseline='middle';
    pen.fillText(str,x,y);
    return;
@@ -40,6 +29,7 @@ function add(type,hex,...args){
    pen.stroke();
  }
 }
+const ctx={globalAlpha:1};
 const layout={"points":[[153.68247,63.46],[198.60618000000002,53.82],[246.98556000000002,70.69],[122.58144,89.97],[170.96082,92.38],[208.97319,80.33],[219.3402,116.48],[274.63092,99.61],[164.04948000000002,123.71],[91.48041,68.28],[278.08659,126.12],[309.18762,97.2],[343.74432,126.12],[236.61855,142.99],[291.90927000000005,157.45],[333.37731,171.91],[257.35257,181.55],[212.42886,167.09],[305.73195,196.01],[354.11133,212.88000000000002],[84.56907,118.89],[122.58144,142.99],[177.87216,157.45],[136.40411999999998,176.73000000000002],[174.41648999999998,196.01],[74.20205999999999,164.68],[108.75876000000001,205.65],[29.27835,150.22],[53.46804,99.61],[25.82268,196.01],[153.68247,234.57],[195.15051000000003,222.51999999999998],[233.16288,208.06],[212.42886,256.26],[271.17525,236.98000000000002],[305.73195,251.44],[250.44123,277.95],[329.92164,224.93],[164.04948000000002,277.95],[281.54226,290],[43.101029999999994,227.34],[88.02474000000001,239.39000000000001],[126.03711000000001,265.9],[63.83505,270.72],[36.18969,73.1],[12,121.3],[63.83505,193.6],[132.94844999999998,215.29],[98.39175,287.59000000000003],[191.69484,135.76]],"edges":[[0,4],[0,3],[0,1],[0,5],[1,5],[1,2],[2,5],[2,7],[3,9],[3,4],[4,8],[4,5],[5,6],[6,13],[6,49],[7,10],[7,11],[8,49],[8,22],[9,28],[9,44],[10,14],[10,11],[10,13],[11,12],[12,15],[12,14],[13,17],[13,49],[14,16],[14,15],[15,18],[15,19],[16,32],[16,17],[17,22],[17,49],[18,37],[18,14],[19,37],[19,18],[20,28],[20,21],[20,3],[20,25],[21,23],[21,8],[22,49],[23,26],[23,24],[24,31],[24,22],[25,46],[25,27],[25,21],[26,47],[26,41],[27,45],[27,29],[28,44],[28,45],[29,46],[29,40],[30,47],[30,31],[30,42],[30,24],[31,32],[31,33],[32,34],[33,36],[33,38],[34,35],[34,36],[35,37],[35,39],[35,36],[36,39],[38,42],[38,30],[39,34],[40,46],[40,41],[40,43],[41,43],[42,48],[43,48],[44,45],[45,20],[47,23],[48,41]],"routes":[[44,8,6,10,12,15],[29,23,22,17,14,15],[48,41,47,24,16,18,19],[27,20,3,4,5,7,11]]};
 const width=792,height=342,pad=28,head=65,totalHeight=474,totalWidth=888;
 
@@ -265,14 +255,14 @@ function network(t,points,edges,routes,truth,active,p,endAlpha,clock){
    seen.add(k);pathLine([coords[a],coords[b]],c,w,alpha);
  }
  for(const chain of routes)for(let j=1;j<chain.length;j++)
-  faintEdge(chain[j-1],chain[j],'#bc889e',1.04,.63);
+  faintEdge(chain[j-1],chain[j],'#bc889e',1.12,.63);
  for(const {a,b,f} of tracks){
    const pair=[a,b].sort().join(' ');
    if(seen.has(pair))continue;
    seen.add(pair);
    pathLine(arcPts(f),'#b9b3bf',.85,.66);
  }
- for(const [a,b] of edges)faintEdge(a,b,'#b9b3bf',.86,.77);
+ for(const [a,b] of edges)faintEdge(a,b,'#b9b3bf',.88,.56);
  for(const chain of subtleRoutes)for(let j=1;j<chain.length;j++)
    faintEdge(chain[j-1],chain[j],'#b9b3bf',.86,.77);
  for(const [i,route] of subtleRoutes.entries()){
@@ -302,11 +292,11 @@ function network(t,points,edges,routes,truth,active,p,endAlpha,clock){
       clearance[j]=Math.min(clearance[j],1-.94*lit*(1-smooth((d-4)/9)));
    }
    pathLine(pts,white,4.5,.96*lit);
-   pathLine(pts,rose,1.5,.71*lit);
+   pathLine(pts,rose,1.66,.84*lit);
    if(fire>0){
       const track=arcPts(f,0,phase>=1?1:u);
       pathLine(track,wine,6.3,.10*fire);
-      pathLine(track,wine,2.05,.98*fire);
+      pathLine(track,wine,2.37,.98*fire);
       for(let i=1;i<=6;i++){
         const tail=Math.max(0,u-i*4/L);
         pathLine(arcPts(f,tail,u,5),ruby,2.65,.19*fire*(1-smooth((phase-.92)/.12)));
@@ -331,8 +321,8 @@ function network(t,points,edges,routes,truth,active,p,endAlpha,clock){
    ctx.globalAlpha=clearance[i];
    const focus=i>=10&&i<20,r=3.15+(i*13%6)*.18;
    circle(x,y,r+.8,white);
-   if(truth[i])circle(x,y,r,'#ec8476',.83);
-   else circle(x,y,r-.42,'#948f9b',1,1.12);
+   if(truth[i])circle(x,y,r,'#e48884',.71);
+   else circle(x,y,r-.55,'#aca5b2',.88,1.05);
    ctx.globalAlpha=1;
  }
  for(const [i,type] of icons){
@@ -382,10 +372,10 @@ function network(t,points,edges,routes,truth,active,p,endAlpha,clock){
    account(x,y,type,gain,verified?truth[i]:flagged,badgeAnchor[i],pending,verified);
    ctx.globalAlpha=1;
    if(watching){
-     const [dx,dy]=({14:[42,-15],8:[1,30],24:[-3,-31],11:[34,-18]})[i];
+     const [dx,dy]=({14:[39,-14],8:[1,30],24:[39,-25],11:[24,-23]})[i];
      ctx.globalAlpha=endAlpha;
      line(x+dx-15,y+dy,x+dx+15,y+dy,white,15);
-     text('A'+String(i+1).padStart(2,'0'),x+dx,y+dy,'Segoe UI',12.4,true,verified?signal:flagged?darkRed:wine,'center');
+     text('A'+String(i+1).padStart(2,'0'),x+dx,y+dy,'DM Sans',13.1,true,verified?signal:flagged?darkRed:wine,'center');
      ctx.globalAlpha=1;
    }
  }
@@ -429,38 +419,7 @@ function resultMark(x,y,r,res){
  if(res.ok)pathLine([[x-r*.56,y-.04*r],[x-r*.16,y+.38*r],[x+r*.55,y-.40*r]],white,r*.23);
  else for(const m of [-1,1])pathLine([[x-r*.42,y-m*r*.42],[x+r*.42,y+m*r*.42]],white,r*.23);
 }
-function comparison(s,assigned,flagged,progress,opacity){
- const y=432,truth=groundTruth[s.node];
- const left=result(truth,s.raw>=threshold),right=result(truth,flagged);
- line(28,408,860,408,'#dedbe0');
- line(28,456,860,456,'#dedbe0');
- shape([[28,409],[860,409],[860,455],[28,455]],right.ok?successBg:right.ink,progress*opacity*(right.ok?1:.053));
- pathLine([[29,412],[29,452]],right.mark,2.6,opacity*progress);
- label(s.id,44,y,15.2,true,wine,'left',opacity);
- label('Actual',97,y,13.4,false,quiet,'left');
- label(truth?'Fraud':'Legitimate',150,y,15,true,dark,'left',progress*opacity);
- label('Pending',150,y,14,false,quiet,'left',(1-progress)*opacity);
- line(258,420,258,444,'#dcd8dd');
- function decision(lx,ix,caption,res,placeholder){
-    label(caption,lx,y,13.4,false,quiet,'left');
-    label(placeholder,ix-7,y,14,true,placeholder==='Alert'?darkRed:quiet,'left',opacity*(1-progress));
-    if(progress>0){
-       ctx.globalAlpha=progress*opacity;
-       resultMark(ix,y,8.5,res);
-       label(res.name,ix+16,y,15,true,res.ink,'left');
-       ctx.globalAlpha=1;
-    }
- }
- decision(289,357,'Before',left,assigned?(s.raw>=threshold?'Alert':'No alert'):'Scoring');
- drawArrow(526,553,y,wine,.78);
- decision(593,649,'After',right,assigned?(flagged?'Alert':'No alert'):'Pending');
-}
-const references=Array.from({length:9},(_,j)=>(j+1)/10);
-const highRefs=[.45,.50,.55,.60,.65,.70,.75,.80,.85,.90,.95];
-const floorAt=(s,clock)=>.20*smooth((clock-s.arrive+.38)/.55);
-function diamond(u,v,r,c,opacity=1){
- shape([[u-r,v],[u,v-r],[u+r,v],[u,v+r]],c,opacity);
-}
+
 let manualStrength=null,current;
 function study(t,points,edges,routes){
  const clock=t*period;
@@ -486,275 +445,142 @@ function study(t,points,edges,routes){
  const reveal=manualStrength===null?smooth((clock-s.reveal)/.21):1;
  const verdict=result(groundTruth[s.node],flagged);
  current={s,positions,p,strength,flagged,clock,reveal,verdict,assigned:clock>=s.arrive,alpha:a};
- const [nx,ny]=positions[s.node];
- text('Fraud detection & calibration',28,33,'Georgia',24,true,dark);
- text('pᵢ = σ('+slope(strength).toFixed(2)+'zᵢ '+(multi?'+':'−')+' '+Math.abs(offset(strength,senders)).toFixed(2)+')',741,33,'Cambria Math',19.5,false,dark,'right');
- line(758,24,758,44,'#dbd7dc');
- label('λ = '+strength.toFixed(2),860,33,16,true,wine,'right');
- line(28,59,860,59,'#dedbe0');
- line(427,78,427,394,'#e6e2e6',1);
- const context=multi?'Two senders → '+s.id:senders===1?'One sender → '+s.id:'Transaction network';
- label(context,211,85,14,true,multi?wine:dark,'center',1-reveal*a);
- if(reveal>0){
-   const center=222,iconX=center-({ 'Fraud missed':74,'Fraud detected':83,'Correctly cleared':90,'False alarm':64 })[verdict.name];
-   ctx.globalAlpha=reveal*a;
-   resultMark(iconX,85,9.2,verdict);
-   label(verdict.name,center,85,17.2,true,verdict.ink);
-   ctx.globalAlpha=1;
- }
- const sy=383,barX=209,barEnd=352;
- label('Fraud confidence',32,sy,14,true,dark,'left');
- label(s.id,172,sy,13,true,quiet,'center',a);
- line(barX,sy,barEnd,sy,'#e9e6eb',5.4);
- const notch=mix(barX,barEnd,threshold);
- pathLine([[barX,sy],[mix(barX,barEnd,p),sy]],highlight,5.4,a);
- circle(mix(barX,barEnd,p),sy,4.35,highlight,a);
- line(notch,sy-5.7,notch,sy+5.7,white,2.7);
- line(notch,sy-5.7,notch,sy+5.7,'#a09aa7',1.1);
- const shown=clock>=s.launch?percent1(p).replace('.0%','%'):pct(p);
- label(shown,407,sy,shown.length>3?15.5:17,true,flagged?darkRed:highlight,'right',a);
- const X=490,R=822,top=144,base=335;
- // Use the full domain for the incoming evidence, then zoom all four
- // decisions to exactly the same linear range. No probabilities are moved.
- const focus=smooth((clock-s.arrive+.38)/.55);
- const low=floorAt(s,clock);
- const x=q=>mix(X,R,q),y=q=>mix(base,top,(q-low)/(1-low));
- const visibleRefs=(focus===1?(multi?[.25,.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,.8]:highRefs):references).filter(g=>scale(g,1,senders)>=low&&g>=low);
- const traceAt=(risk,v)=>[x(v),y(scale(risk,v,senders))];
- const yLine=y(threshold);
- const assigned=clock>=s.arrive;
- const state=assigned?(flagged?'Alert':'No alert'):flagged?'Initial alert':'Scoring';
- label('Raw risk',X,84,13.8,true,quiet);
- label('Calibrated',R,84,13.8,true,quiet);
- label(pct(raw),X,112,24,true,raw>=threshold?darkRed:dark,'center',a);
- label(assigned?percent1(p).replace('.0%','%'):'—',R,112,24,true,assigned&&flagged?darkRed:wine,'center',a*(.45+.55*onset));
- label(multi?'Fan-in · 2 senders':senders?'Single sender':'Risk calibration',x(.5),84,14.5,true);
- const change=(p>=raw?'+':'−')+(Math.abs(p-raw)*100).toFixed(1)+' pp';
- const caption=assigned&&strength>.001?change+'   ·   '+(raised?'New alert':cleared?'No alert':state):s.id+'   ·   '+state;
- label(caption,x(.5),111,14.4,true,flagged?darkRed:wine,'center',a);
- // The slider and each point on the graph use the same coefficients.
- ctx.globalAlpha=.13+.87*a;
- shape([[X,top],[R,top],[R,yLine],[X,yLine]],danger,.043);
- for(let g of [low,.8,1]){
-    line(X,y(g),R,y(g),'#dfdce1',.92,g===.8?[2,4]:[]);
-    label(pct(g),X-22,y(g),11.7,false,quiet,'right');
- }
- if(y(.5)<base-14){
-    pathLine([[X,y(.5)],[R,y(.5)]],'#dfdce1',.9);
-    label('50%',X-22,y(.5),11.7,false,quiet,'right');
- }
- ctx.globalAlpha=1;
- for(const q of [0,.5,1]){
-    line(x(q),top,x(q),base,'#dedbe0',.85,q===.5?[2,4]:[]);
-    label('λ = '+q.toFixed(1),x(q),base+16,12.5,false,quiet);
- }
- ctx.globalAlpha=.13+.87*a;
- line(X,yLine,R,yLine,danger,1.32,[4.4,3.9]);
- label('65%',X-22,yLine,12.1,true,darkRed,'right');
- label('Alert',X-22,yLine+12,10.6,false,darkRed,'right');
- for(const g of visibleRefs){
-    const ref=v=>traceAt(g,v);
-    const opacity=focus===1?smooth((clock-s.arrive-.17)/.20):1;
-    const fade=Math.abs(g*10-Math.round(g*10))>.1?opacity:1;
-    pathLine(arcPts(ref,0,1,40),'#a69aa7',1,.40*fade);
-    for(let j of [0,1]){circle(...ref(j),3,white,fade);circle(...ref(j),2.42,'#a69aa7',.81*fade,.82)}
- }
- ctx.globalAlpha=1;
- // Carry the incoming account identity from the graph onto its own score curve.
- const travel=smooth((clock-s.arrive+.04)/.34);
- const toStart=v=>[mix(nx+pad,X,v),mix(ny+head,y(raw),v)-69*v*(1-v)];
- if(travel>0&&travel<1){
-   const beam=Math.sin(Math.PI*travel);
-   pathLine(arcPts(toStart,0,travel,30),wine,2.3,.58*beam);
-   const q=toStart(travel);
-   circle(...q,7,white,beam);circle(...q,5,raw>=threshold?danger:wine,beam);
- }
- const f=v=>traceAt(raw,v);
- const sx=x(motion),by=y(p);
- ctx.globalAlpha=a;
- // The observed cohort rate is fixed for every strength. The ribbon's
- // vertical thickness is the absolute difference, in probability units.
- const g=s.cohort,obs=g.n/10,yo=y(obs);
- const before=Math.abs(g.p-obs)*100,after=Math.abs(scale(g.p,strength,g.senders)-obs)*100;
- const ribbon=smooth((clock-s.arrive)/.39);
- if(assigned){
-   const baseCurve=v=>traceAt(g.p,v);
-   const strip=(lo,hi,opacity)=>{
-     if(hi-lo>.00001)shape([[x(lo),yo],[x(hi),yo],...arcPts(baseCurve,hi,lo,50)],wine,opacity*ribbon);
-   };
-   strip(0,motion,.168);strip(motion,1,.054);
-   for(let j=1;j<33;j++){
-     const q=j/33;
-     if(q>motion)break;
-     const [xx,yy]=baseCurve(q);
-     pathLine([[xx,yy],[xx,yo]],wine,.95,ribbon*.24);
-   }
-   const levelEnd=x(ribbon);
-   pathLine([[X,yo],[levelEnd,yo]],white,4.5,.92);
-   pathLine([[X,yo],[levelEnd,yo]],teal,2.15,1);
-   for(let j=0;j<2;j++){
-     diamond(j?levelEnd:X,yo,5,white);
-     diamond(j?levelEnd:X,yo,3.52,teal);
-   }
- }
- const activeLine=arcPts(f,0,1,55);
- pathLine(activeLine,white,4.7,.87);
- pathLine(activeLine,wine,1.75,.52);
- const crossing=assigned?s.crossing:-1;
- if(motion>0){
-   const path=arcPts(f,0,motion,48);
-   pathLine(path,wine,8,.11);
-   pathLine(path,curveColor,3.2,.96);
-   if(crossing>0&&motion>crossing)pathLine(arcPts(f,0,crossing,25),raw>=threshold?danger:wine,3.2,1);
- }
- const glide=Math.sin(motion*Math.PI);
- if(motion>0&&motion<1){
-   shape([[sx-5,top],[sx+5,top],[sx+5,base],[sx-5,base]],wine,.069*glide);
-   pathLine([[sx,top],[sx,base]],wine,1.1,.65*glide);
-   for(const g of visibleRefs){
-     const v=traceAt(g,motion);
-     if(assigned&&(Math.abs(v[1]-yo)<5||Math.abs(v[1]-by)<13))continue;
-     pathLine(arcPts(m=>traceAt(g,m),Math.max(0,motion-.075),motion,6),wine,1.5,.56*glide);
-     circle(...v,3.65,white,glide);circle(...v,2.5,wine,.87*glide);
-   }
- }
- for(const v of [0,1]){
-    const q=f(v);
-    circle(...q,5.8,white);circle(...q,4.75,v?wine:slate,1,1.45);
- }
- if(crossing>0&&crossing<1&&motion>crossing){
-    const hit=x(crossing);
-    const halo=smooth((motion-crossing)/.42);
-    circle(hit,yLine,7+18*halo,danger,.8*(1-halo),1.45);
-    circle(hit,yLine,4.8,white);circle(hit,yLine,3.5,danger);
- }
- const pulse=clip((clock-s.land)/.73);
- const distance=Math.abs(yo-by);
- const lift=assigned?26*smooth((21-distance)/15):0;
- const iy=by-lift;
- if(settled&&manualStrength===null)circle(R,iy,17+15*smooth(pulse),highlight,.57*(1-pulse),1.45);
- if(assigned){
-    // A measurement bracket lives next to the moving account. The badge
-    // is kept off the two data levels even when they nearly coincide.
-    const mx=sx+19.5;
-    const bracketAlpha=ribbon*smooth((distance-4)/9);
-    pathLine([[sx,by],[mx,by],[mx,yo],[sx,yo]],white,3.8,bracketAlpha);
-    pathLine([[sx,by],[mx,by],[mx,yo]],wine,1.55,bracketAlpha);
-    pathLine([[sx,yo],[mx,yo]],teal,1.55,bracketAlpha);
-    circle(mx,by,2.38,wine,bracketAlpha);
-    diamond(mx,yo,5.6,white,bracketAlpha);diamond(mx,yo,4.15,teal,bracketAlpha);
-    if(distance<13){
-       pathLine([[R,yo],[R+18,yo]],teal,2.15,ribbon);
-       diamond(R+18,yo,4.25,teal,ribbon);
-    }
-    // Keep the reference label attached to the fixed observed height.
-    const lx=X+62,ly=yo+(obs>threshold?-12:11.1);
-    pathLine([[lx-53,ly],[lx+53,ly]],white,16,ribbon*.97);
-    diamond(lx-47,ly,4.4,teal,ribbon);
-    label('Observed '+pct(obs),lx-38,ly,12,true,teal,'left',ribbon);
-    if(lift>0){
-       pathLine([[sx,iy],[sx,by]],white,4.5);
-       pathLine([[sx,iy],[sx,by]],curveColor,1.65);
-       circle(sx,by,4.65,white);circle(sx,by,3.15,curveColor);
-    }
- }
- if(assigned||raw>=threshold){
-    account(sx,iy,icons.get(s.node),.4*glide,flagged,[-1,-1],!assigned&&!flagged);
- }else{
-    circle(sx,by,8,white);circle(sx,by,5.6,wine);
- }
- ctx.globalAlpha=1;
- const visible=onset;
- label('Observed',453,sy,12.6,true,teal,'left');
- for(let j=0;j<10;j++){
-    const px=525+j*8.55;
-    const filled=j<g.n;
-    const pulse=Math.sin(Math.PI*clip((motion-j*.045)/.53));
-    circle(px,sy,3.2,'#a49aa5',.5*(1-a*visible),1);
-    circle(px,sy,3.2+pulse*.72,filled?teal:'#a49aa5',a*visible,filled?0:1);
- }
- label(g.n+'/10',647,sy,14.5,true,teal,'right',a*visible);
- if(visible<1){
-  label('—',647,sy,14.8,true,quiet,'right',a*(1-visible));
-  label('—',738,sy,14.3,true,quiet,'center',a*(1-visible));
-  label('—',822,sy,14.3,true,quiet,'center',a*(1-visible));
- }
- line(662,sy-7,662,sy+7,'#dedbe0');
- label('Gap',679,sy,13.4,true,quiet,'left');
- label(Math.round(before)+' pp',738,sy,14.3,true,darkRed,'center',a*visible);
- drawArrow(769,789,sy,wine,a*(.45+.55*visible));
- label(after.toFixed(1).replace(/\.0$/,'')+' pp',822,sy,15,true,wine,'center',a*visible);
- comparison(s,assigned,flagged,reveal,a);
+ current.raw=raw;current.senders=senders;
+}
+// Shared drawing code for the two compact research layouts.
+let px=0,py=0,k=1, zoom=1, origin=0, chartStart=0,chartEnd=0,chartTop=0,chartBottom=0;
+function add(kind,ink,...v) {
+  if(kind==='L'||kind==='P'){
+    const skip=kind==='P'?0:2;
+    if(skip)v[0]=Math.max(.7,v[0]*k*zoom);
+    for(let i=skip;i<v.length;i+=2){v[i]=px+k*v[i];v[i+1]=py+k*v[i+1]}
+  } else if(kind==='T'){
+    v[0]=px+k*v[0];v[1]=py+k*v[1];v[4]=Math.max(11,v[4]*k);
+  } else {
+    v[1]=px+k*v[1];v[2]=py+k*v[2];v[3]*=k;
+    if(v[0])v[0]=Math.max(.77,v[0]*k*zoom);
+  }
+  emitOp(kind,ink,...v);
 }
 
-const figure=canvas.closest('figure');
-const preview=window.self!==window.top && new URLSearchParams(location.search).has('preview');
-let inView=true, compact=false;
+function splitPanel(w){
+ const stacked=w<455;
+ const space=stacked?0:Math.min(40,Math.round(w*.055));
+ const span=w-space;
+ const left=stacked?w:span*.60;
+ const right=stacked?w:span*.40;
+ const graphH=stacked?Math.min(192,Math.round(w*.52)):Math.min(192,Math.round(153+w*.06));
+ const height=stacked?graphH+190:graphH;
+ return {stacked,space,left,right,graphH,height};
+}
+function chartView(clock,ww,hh){
+ const {stacked,space,left,right,graphH}=splitPanel(ww);
+ // Refit the node coordinates to the available space before deriving the
+ // transfer curves. The two axes move independently. The glyphs stay round.
+ const nodeSize= Math.max(.75,Math.min(1.04,left/355,graphH/189));
+ const dx=(left-28)/342.2,dy=(graphH-26)/236.18;
+ k=nodeSize;px=0;py=0;zoom=1;
+ const points=layout.points.map(([x,y])=>[(14+(x-12)*dx)/k-pad,(13+(y-53.82)*dy)/k-head]);
+ study(clock/period,points,layout.edges,layout.routes);
+ px=0;py=0;k=zoom=1;
+ const {s,p,strength,assigned,flagged,reveal,verdict,raw,senders}=current;
+ const L=stacked?0:left+space, W=right, tiny=W<200;
+ const top=stacked?graphH+29:8, X=L+(tiny?34:39), R=ww-10;
+ const T=top+34,base=hh-(stacked?26:32);
+ chartStart=X;chartEnd=R;chartTop=T;chartBottom=base;
+ const x=q=>mix(X,R,q),y=q=>mix(base,T,q);
+ const label=(v,u,z,size=12.5,c='#656b78',align='left',bold=false)=>text(v,u,z,'DM Sans',size,bold,c,align);
+ const proj=(value,parameter)=>[x(parameter),y(scale(value,parameter,senders))];
+ const a0=slope(strength).toFixed(2),b0=offset(strength,senders);
+ const formula='pᵢ = σ('+a0+'zᵢ '+(b0<-.005?'−':'+')+' '+Math.abs(b0).toFixed(2)+')';
+ const numeric='λ = '+strength.toFixed(2);
+ text(formula,L+2,top+10,'Cambria Math',tiny?14:15.4,false,'#3d4251');
+ if(!tiny)label(numeric,ww-2,top+10,12.7,wine,'right',true);
+ else label(numeric,L+W/2,base+19,12.3,wine,'center',true);
+ for(const q of [0,1]){
+   line(X,y(q),R,y(q),'#dcdee3',.9);
+   label(pct(q),X-8,y(q),12,quiet,'right');
+ }
+ const notice=y(threshold);
+ line(X,notice,R,notice,'#c46f68',1.05,[3,4]);
+ label('65%',X-8,notice,12,darkRed,'right',true);
+ for(const q of [.2,.47,.72,.9]){
+   if(Math.abs(q-raw)<.11)continue;
+   pathLine(arcPts(t=>proj(q,t),0,1,24),'#c0bac5',.84,.57);
+ }
+ const curve=t=>proj(raw,t);
+ if(assigned){
+   const rate=s.cohort.n/10,Y=y(rate);
+   shape([...arcPts(curve,0,1,42),[R,Y],[X,Y]],wine,.052);
+   line(X,Y,R,Y,teal,1.48);
+   const cap=(tiny?'Obs. ':'Observed ')+pct(rate),cy=Y+(rate>.5?-9.7:10);
+   const cx=X+2;
+   line(cx-1,cy,cx+(tiny?56:88),cy,white,14.1);
+   label(cap,cx,cy,12,teal,'left',true);
+ }
+ pathLine(arcPts(curve,0,1,48),wine,1.5,.52);
+ if(strength>0)pathLine(arcPts(curve,0,strength,50),wine,2.15);
+ const cross=crossingAt(raw,senders);
+ if(cross>0&&strength>cross&&p>threshold)pathLine(arcPts(curve,cross,strength,24),'#e5321e',2.25);
+ for(const j of [0,1]){
+   const [cx,cy]=curve(j);
+   circle(cx,cy,3.5,white);circle(cx,cy,3.6,wine,1,1.3);
+ }
+ const ink=flagged?'#e5321e':wine;
+ circle(x(strength),y(p),8,ink,.12);
+ circle(x(strength),y(p),5.6,white);
+ circle(x(strength),y(p),4.1,ink);
+ label('Raw',tiny?L:X,base+19,12.5,quiet,tiny?'left':'center');
+ label(tiny?'After':'Calibrated',ww-1,base+19,12.5,quiet,'right');
+ return {name:s.id,rawText:assigned?pct(raw):'—',endText:assigned?percent1(p):'—',flagged,
+         correct:reveal>.5?verdict.ok:null,stage:assigned?(reveal>.5?verdict.name:flagged?'Alert':'No alert'):'Scoring',assigned,senders};
+}
+
+const canvas=document.querySelector('#scene'), pen=canvas.getContext('2d',{alpha:false});
+const figure=canvas.closest('figure'),motionButton=document.querySelector('#motion');
+
+const status=document.querySelector('.decision');
+const statusLabel=status.querySelector('.verdict');
+const pair=document.querySelector('.case');
+const code=document.querySelector('[data-code]'),rawValue=document.querySelector('[data-before]'),newValue=document.querySelector('[data-after]');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let timer=(preview||reduced.matches)?scenarios[0].reveal+.58:scenarios[0].launch-.03,last=0,drag=null,until=0,pause=preview||reduced.matches,raf=0;
-let ww,hh,density,renderWidth,renderScale;
+const preview = window.self !== window.top && new URLSearchParams(location.search).has('preview');
+let ww=0,hh,dpr,raf=0,last=0,drag=null,until=0,inView=true,pause=preview||reduced.matches;
+let timer=scenarios[0].reveal+.42;
 function resize(){
-  const rect=canvas.getBoundingClientRect();
-  if(!rect.width || (rect.width===renderWidth && renderScale===window.devicePixelRatio))return;
-  renderWidth=rect.width;
-  renderScale=window.devicePixelRatio;
-  compact=rect.width<660;
-  figure.classList.toggle('compact',compact);
-  ww=compact?444:888;
-  hh=compact?896:474;
-  density=Math.max(1,Math.min(3,rect.width/ww*(window.devicePixelRatio||1)));
-  canvas.width=Math.round(ww*density);canvas.height=Math.round(hh*density);
-  off.width=Math.round(888*density);off.height=Math.round(474*density);
-  pen.setTransform(density,0,0,density,0,0);
-  view.setTransform(canvas.width/ww,0,0,canvas.height/hh,0,0);
+  let width=canvas.getBoundingClientRect().width;
+  if(!width)return;
+  ww=width;hh=splitPanel(ww).height;
+  dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1));
+  canvas.style.height=hh+'px';canvas.width=Math.round(ww*dpr);canvas.height=Math.round(hh*dpr);
+  pen.setTransform(canvas.width/ww,0,0,canvas.height/hh,0,0);
   paint();
 }
-function compactResults(){
- const {s,assigned,flagged,reveal,verdict,alpha}=current;
- const truth=groundTruth[s.node],raw=result(truth,s.raw>=threshold);
- const txt=(str,x,y,size,ink=dark,weight=600,align='center')=>{
-   view.font=weight+' '+size+'px "Segoe UI",Arial,sans-serif';
-   view.textAlign=align;view.fillStyle=ink;view.fillText(str,x,y);
- };
- view.fillStyle=verdict.ok?successBg:verdict.ink;view.globalAlpha=(verdict.ok?1:.053)*alpha*reveal;view.fillRect(16,785,412,94);
- view.globalAlpha=alpha*reveal;view.fillStyle=verdict.mark;view.fillRect(16,788,3,88);
- view.globalAlpha=alpha;
- txt(s.id,26,803,15,wine,700,'left');
- txt(reveal>.5?(truth?'Actual fraud':'Legitimate account'):'Review pending',69,803,14,dark,600,'left');
- view.globalAlpha=1;
- txt('Simulation',416,803,12.5,quiet,400,'right');
- txt('Before',113,829,13,quiet,500);txt('After',331,829,13,quiet,500);
- const cell=(r,x,placeholder)=>{
-   view.globalAlpha=alpha;
-   if(reveal>.5)txt((r.ok?'✓  ':'×  ')+r.name,x,854,16,r.ink,700);
-   else txt(placeholder,x,854,15,quiet,600);
-   view.globalAlpha=1;
- };
- cell(raw,113,assigned?(s.raw>=threshold?'Alert':'No alert'):'Scoring');
- cell(verdict,331,assigned?(flagged?'Alert':'No alert'):'Pending');
- txt('→',222,854,18,wine);
- view.fillStyle='#dfdce1';view.fillRect(16,879,412,1);
-}
 function paint(){
- ctx.globalAlpha=1;pen.fillStyle='white';pen.fillRect(0,0,890,476);
- study(timer/period,layout.points,layout.edges,layout.routes);
- if(!compact){view.drawImage(off,0,0,888,474)}
- else{
-   view.fillStyle='white';view.fillRect(0,0,ww,hh);
-   const copy=(x,y,w,h,x2,y2)=>view.drawImage(off,x*density,y*density,w*density,h*density,x2,y2,w,h);
-   view.font='bold 21px Georgia,serif';view.fillStyle=dark;
-   view.textAlign='center';view.textBaseline='middle';
-   view.fillText('Fraud detection & calibration',222,26,402);
-   copy(0,61,420,344,9,49);
-   copy(433,61,444,344,0,440);
-   compactResults();
-   copy(544,8,329,44,60,396);
-   view.fillStyle='#dfdce1';view.fillRect(20,48,404,1);view.fillRect(20,395,404,1);view.fillRect(20,784,404,1);
- }
- const {s,strength,p,reveal,verdict}=current;
- canvas.setAttribute('aria-valuenow',strength.toFixed(2));
- canvas.setAttribute('aria-valuetext',s.id+', calibration strength '+strength.toFixed(2)+', fraud risk '+percent1(p)+(p>=threshold?', at or above alert threshold':', below alert threshold')+(reveal>.5?', '+result(groundTruth[s.node],s.raw>=threshold).name+' before, '+verdict.name+' after':''));
+  if(!ww)return;
+  pen.fillStyle='white';pen.fillRect(0,0,ww,hh);
+  const d=chartView(timer,ww,hh);
+  const put=(el,value)=>{if(el.textContent!==value)el.textContent=value};
+  put(code,d.name);put(rawValue,d.rawText);put(newValue,d.endText);
+  const swapped=statusLabel.textContent!==d.stage;
+  put(statusLabel,d.stage);
+  const pending=String(!d.assigned);
+  if(pair.dataset.pending!==pending)pair.dataset.pending=pending;
+  if(swapped && !pause && drag===null && !reduced.matches && statusLabel.animate){
+    statusLabel.animate([{opacity:.5},{opacity:1}],{duration:145,easing:'ease-out'});
+  }
+  status.dataset.quality=d.correct===null?'pending':(d.correct?'good':'bad');
+  newValue.classList.toggle('alert',d.flagged&&d.assigned);
+  const {s,strength,p,reveal,verdict}=current;
+  canvas.setAttribute('aria-valuenow',strength.toFixed(2));
+  canvas.setAttribute('aria-valuetext',s.id+', calibration strength '+strength.toFixed(2)+', fraud risk '+percent1(p)+(p>=threshold?', at or above alert threshold':', below alert threshold')+(reveal>.5?', '+result(groundTruth[s.node],s.raw>=threshold).name+' before, '+verdict.name+' after':''));
 }
+function locate(e){
+ const r=canvas.getBoundingClientRect();
+ const x=(e.clientX-r.left)*ww/r.width, y=(e.clientY-r.top)*hh/r.height;
+ return {over:x>=chartStart-18&&x<=chartEnd+18&&y>=chartTop-15&&y<=chartBottom+18,t:clip((x-chartStart)/(chartEnd-chartStart))};
+}
+
 function loop(now){
  raf=0;
  if(!inView||document.hidden||pause||drag!==null)return;
@@ -770,7 +596,8 @@ function loop(now){
 function play(){
  if(raf)cancelAnimationFrame(raf);
  last=0;raf=0;
- motionButton.textContent=pause?'Resume':'Pause';
+ motionButton.textContent=pause?'Play':'Pause';
+ motionButton.dataset.running=String(!pause);
  if(inView&&!pause&&!document.hidden&&drag===null)raf=requestAnimationFrame(loop);
 }
 function releaseManual(){
@@ -786,13 +613,6 @@ function releaseManual(){
 function adjust(value,s=current.s){
  timer=s.launch+.6;manualStrength=clip(value);
  until=performance.now()+3200;paint();
-}
-function locate(e){
- const r=canvas.getBoundingClientRect();
- const x=(e.clientX-r.left)*ww/r.width, y=(e.clientY-r.top)*hh/r.height;
- const px=compact?x+433:x,py=compact?y-379:y;
- const over=px>=466&&px<=857&&py>=135&&py<=354;
- return {over,t:clip((px-490)/332)};
 }
 canvas.addEventListener('pointerdown',e=>{
  const {over,t}=locate(e);
@@ -841,4 +661,5 @@ if('IntersectionObserver' in window){
 document.addEventListener('visibilitychange',play);
 reduced.addEventListener('change',()=>{pause=preview||reduced.matches;play()});
 resize();play();
+if(document.fonts)document.fonts.ready.then(paint);
 })();

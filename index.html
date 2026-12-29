@@ -19,51 +19,49 @@
     document.querySelector('meta[name=theme-color]').content = layout === 'night' ? '#171928' : '#fbf6ed';
   }
 </script>
-<link rel="stylesheet" href="style.css?v=0d5c2d621">
-<script src="main.js?v=2270c89cb" defer></script>
-<noscript><style>.simulation{display:none}</style></noscript>
+<link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=d87607cad7">
+<script src="main.js?v=562cde89d5" defer></script>
+<noscript><style>.experiment{display:none}</style></noscript>
 </head>
 <body id="top">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
-<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11.3 11.3 0 0 0-3.57 22c.57.1.77-.25.77-.54v-2.11c-3.15.68-3.81-1.34-3.81-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.7.08-.7 1.13.08 1.73 1.17 1.73 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.71-1.51-2.51-.29-5.15-1.25-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.5-1.44.11-3 0 0 .96-.31 3.12 1.16a10.8 10.8 0 0 1 5.69 0C17.05 5.32 18 5.63 18 5.63c.62 1.56.23 2.72.11 3 .74.79 1.17 1.8 1.17 3.04 0 4.35-2.65 5.3-5.17 5.58.4.35.76 1.03.76 2.09v3.12c0 .29.2.65.78.54A11.3 11.3 0 0 0 12 1Z"/></symbol>
-<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
-</svg>
 <header>
-  <a class="logo" href="#top" aria-label="FIn-woo home"><span class="initial">F</span>In<span class="dash">-</span>woo</a>
-  <nav aria-label="Contact and profiles">
-    <a href="mailto:vitainu0104@unist.ac.kr"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
-    <a href="https://github.com/inu0104"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
-    <a href="https://dblp.org/pid/388/3494.html"><svg aria-hidden="true"><use href="#book"/></svg>DBLP</a>
+  <a class="logo" href="#top" aria-label="FIn-woo home"><span class="initial">F</span><span class="capital">I</span>n<span class="dash">-</span>woo</a>
+  <nav aria-label="Profiles">
+    <a href="https://www.linkedin.com/in/inwoo-tae-1a417626b/">LinkedIn</a>
+    <a href="https://github.com/inu0104">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=QcLeQXQAAAAJ" aria-label="Google Scholar"><span>Google </span>Scholar</a>
   </nav>
 </header>
 <main>
   <section id="about" aria-labelledby="name">
-    <div class="profile">
-      <img class="portrait" src="inwoo.webp" width="1448" height="1086" alt="Inwoo Tae making a peace sign beside a koala" fetchpriority="high">
-      <div class="identity">
-        <h1 id="name">Inwoo Tae <span lang="ko">태인우</span></h1>
-        <p>PhD student in Industrial Engineering at <a href="https://www.unist.ac.kr/">UNIST</a></p>
-      </div>
+  <div class="profile">
+    <img class="portrait" src="inwoo.webp" width="1448" height="1086" alt="Inwoo Tae making a peace sign beside a koala" fetchpriority="high">
+    <div class="identity">
+      <h1 id="name">Inwoo Tae <span lang="ko">태인우</span></h1>
+      <p>PhD student in Industrial Engineering</p>
+      <p class="affiliation"><a href="https://www.unist.ac.kr/">UNIST</a> <span>·</span> <a href="https://felab-unist.github.io/">Financial Engineering Lab</a></p>
+      <p class="advisor">Prof. Yongjae Lee</p>
     </div>
-    <div class="bio">
-      <p class="lab"><a href="https://felab-unist.github.io/">Financial Engineering Lab</a> <span>Prof. Yongjae Lee</span></p>
-      <p>I study how to detect money laundering in transaction networks and how to make model confidence scores more reliable through calibration.</p>
-    </div>
-  </section>
-  <figure class="simulation" aria-label="Fraud detection and calibration on simulated transactions">
-    <canvas id="scene" tabindex="0" role="slider" aria-label="Logistic calibration strength for a simulated transaction network" aria-describedby="hint" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1">
+  </div>
+  <div class="research">
+    <h2>Research</h2>
+    <p>I study how to detect money laundering in transaction networks and how to make model confidence scores more reliable through calibration.</p>
+    <figure class="experiment" aria-label="Fraud detection and calibration on simulated transactions">
+      <canvas id="scene" tabindex="0" role="slider" aria-label="Logistic calibration strength for a simulated transaction network" aria-describedby="hint" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1">
     This illustrative model maps log-odds z to (1 − 0.5λ)z + bλ. For this simulation, b is +1.6 for multiple senders and −1.2 for one sender. At a fixed 65% alert threshold A15 rises from 40% to 80.2% and a missed fraud is detected.
     </canvas>
-    <figcaption>
-     <span id="hint">Simulated data · <span class="wide">Drag across the plot to adjust calibration strength λ. Use ↑ and ↓ to switch accounts.</span><span class="mobile">Slide across the plot to adjust calibration strength.</span></span>
-     <button id="motion" type="button">Pause</button>
-    </figcaption>
-  </figure>
-  <noscript>
-    <p>In this simulation, calibration raises the estimated fraud risk for account A15 from 40% to 80.2%, crossing the 65% alert threshold.</p>
-  </noscript>
-  <section id="papers" aria-labelledby="publications">
+      <figcaption>
+        <div class="case" aria-label="Fraud risk"><span data-code>A15</span> <span data-before>40%</span> <span class="change">→</span> <span data-after>80.2%</span></div>
+        <span class="decision"><span class="verdict"></span></span>
+        <div class="motion-actions"><span class="note">Simulated data</span><button id="motion" type="button">Play</button></div>
+        <span id="hint">Drag across the plot to change calibration strength. Use the up and down keys to switch accounts and the left and right keys to adjust calibration. Space pauses or restarts the simulation.</span>
+      </figcaption>
+    </figure>
+    <noscript><p>In this simulation the estimated probability of fraud rises from 40% to 80.2%, crossing the alert threshold of 65%.</p></noscript>
+  </div>
+</section>
+<section id="papers" aria-labelledby="publications">
     <h2 id="publications">Selected publications</h2>
     <ol>
       <li>
@@ -99,19 +97,16 @@
         </div>
       </li>
       <li>
-        <div class="venue">Preprint <span>2024</span></div>
+        <div class="venue" title="Engineering Applications of Artificial Intelligence">EAAI <span>2025</span></div>
         <div>
-          <h3><a href="https://arxiv.org/abs/2409.09684">Anatomy of Machines for Markowitz: Decision-Focused Learning for Mean-Variance Portfolio Optimization</a></h3>
-          <p class="authors">Junhyeong Lee, <strong>Inwoo Tae</strong>, Yongjae Lee</p>
-          <div class="resources"><a href="https://arxiv.org/pdf/2409.09684" aria-label="PDF of Anatomy of Machines for Markowitz: Decision-Focused Learning for Mean-Variance Portfolio Optimization">PDF</a><a href="https://arxiv.org/abs/2409.09684">arXiv</a></div>
+          <h3><a href="https://doi.org/10.1016/j.engappai.2025.112200">Machine learning for disease-specific prediction of high-cost patients</a></h3>
+          <p class="authors"><strong>Inwoo Tae</strong>, Hyeongwoo Kong, Junghye Lee, Yongjae Lee</p>
+          <div class="resources"><a href="https://doi.org/10.1016/j.engappai.2025.112200" aria-label="DOI of Machine learning for disease-specific prediction of high-cost patients">DOI</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;user=QcLeQXQAAAAJ&amp;citation_for_view=QcLeQXQAAAAJ:d1gkVwhDpl0C">Google Scholar</a></div>
         </div>
       </li>
     </ol>
   </section>
 </main>
-<footer id="contact">
-  <a href="mailto:vitainu0104@unist.ac.kr">vitainu0104@unist.ac.kr</a>
-  <a href="#top">Back to top</a>
-</footer>
+<footer><a href="#top">Back to top</a></footer>
 </body>
 </html>

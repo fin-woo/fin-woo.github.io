@@ -20,8 +20,8 @@
   }
 </script>
 <link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=ffdbfa1d3a">
-<script src="main.js?v=e7109e2b63" defer></script>
+<link rel="stylesheet" href="style.css?v=cde764b168">
+<script src="main.js?v=bf4e0b485d" defer></script>
 <noscript><style>.experiment{display:none}</style></noscript>
 </head>
 <body id="top">
@@ -44,9 +44,15 @@
       <p><a href="mailto:vitainu0104@unist.ac.kr">vitainu0104@unist.ac.kr</a></p>
       <p class="advisor">Prof. Yongjae Lee</p>
     </div>
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#papers">Publications</a>
+      <a href="#projects">Projects</a>
+    </nav>
   </div>
-  <div class="research">
-    <h2>Research</h2>
+  <div class="research" id="research" role="region" aria-labelledby="research-heading">
+    <h2 id="research-heading">Research</h2>
     <p>I study how to detect money laundering in transaction networks and how to make model confidence scores more reliable through calibration.</p>
     <figure class="experiment" aria-label="Fraud detection and calibration on simulated transactions">
       <canvas id="scene" tabindex="0" role="slider" aria-label="Logistic calibration strength for a simulated transaction network" aria-describedby="hint" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1">
@@ -324,7 +330,7 @@
       </figure>
     </details>
   </section>
+  <footer><a href="#top">Back to top</a></footer>
 </main>
-<footer><a href="#top">Back to top</a></footer>
 </body>
 </html>

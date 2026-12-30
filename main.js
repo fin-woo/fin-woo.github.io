@@ -3,6 +3,64 @@ if (document.documentElement.dataset.layout === "folio") {
   document.querySelector("#papers li").append(document.querySelector(".experiment"));
 }
 
+// Use the same section links for the desktop sidebar and the narrow-screen bar.
+(() => {
+  const root = document.documentElement;
+  if (root.hasAttribute('data-layout')) return;
+
+  const header = document.querySelector('header');
+  const profile = document.querySelector('.profile');
+  const nav = profile.querySelector('.section-nav');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const narrow = matchMedia('(max-width: 780px)');
+  let pinned = 0, current = -1, frame = 0;
+
+  function update() {
+    frame = 0;
+    // Highlight the last section to enter the upper part of the reading area.
+    const line = pinned + Math.min(160, (innerHeight - pinned) * 0.27);
+    let index = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top > line) break;
+      index = i;
+    }
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+
+    header.classList.toggle('scrolled', scrollY > 1);
+    if (index === current) return;
+    if (current >= 0) links[current].removeAttribute('aria-current');
+    links[index].setAttribute('aria-current', 'location');
+    current = index;
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function measure() {
+    const bar = header.getBoundingClientRect().height;
+    const bio = narrow.matches ? profile.getBoundingClientRect().height : 0;
+    // On short phones let the photo scroll out, leaving the section links pinned.
+    const slide = narrow.matches && bar + bio > innerHeight * 0.34
+      ? bio - nav.getBoundingClientRect().height : 0;
+    pinned = bar + bio - slide;
+    root.style.setProperty('--bar-height', bar + 'px');
+    root.style.setProperty('--profile-slide', slide + 'px');
+    root.style.setProperty('--pinned', pinned + 'px');
+    schedule();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('pageshow', measure);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    for (const el of [header, profile, nav, ...sections]) observer.observe(el);
+  }
+  measure();
+})();
+
 // Transaction network and calibration with simulated data.
 (()=>{
 function emitOp(type,hex,...args){

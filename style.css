@@ -111,9 +111,11 @@ footer a:last-child{color:inherit}
  :root:not([data-layout]) .resources{margin-top:.36rem}
  :root:not([data-layout]) li{grid-template-columns:6.25rem minmax(0,1fr);gap:1.25rem}
 }
-@media(min-width:781px) and (max-width:947px){
+@media(max-width:465px),(min-width:781px) and (max-width:965px){
  .affiliation span{display:none}
  .affiliation{flex-direction:column}
+}
+@media(min-width:781px) and (max-width:947px){
  .experiment figcaption{gap:.75rem}
  .motion-actions .note{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
  .case{gap:.48rem}
@@ -145,7 +147,6 @@ footer a:last-child{color:inherit}
  footer{flex-wrap:wrap;gap:.7rem}
 }
 @media(max-width:584px){
- .affiliation{display:block}
  .experiment figcaption{grid-template-columns:max-content minmax(0,1fr);gap:.15rem .6rem}
  .motion-actions{grid-column:1/-1;margin:0;width:100%;justify-content:space-between;font-size:.8rem}
  .case{font-size:.918rem;gap:.47rem}
@@ -167,6 +168,7 @@ footer a:last-child{color:inherit}
  .decision{gap:.3rem}
 }
 @media(max-width:339px){
+ .affiliation .lab{font-size:.84rem}
  nav{gap:.64rem}
  .logo{font-size:1.17rem}
  .dash,.logo:hover .dash{width:14px;margin-inline:5px}

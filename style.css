@@ -89,7 +89,10 @@ h3 .term{white-space:nowrap}
 }
 .authors{font-size:.916rem;color:var(--quiet);line-height:1.68;margin-top:.4rem;text-wrap:pretty}
 .authors strong{font-weight:560;color:var(--ink)}
-.resources{font-size:.872rem;font-weight:500;gap:1.3rem;margin-top:.49rem}
+.resource-icons{position:absolute;overflow:hidden}
+.resources{flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.49rem;font-size:.872rem;font-weight:560}
+.resources a{display:inline-flex;align-items:center;gap:.32rem;min-height:1.65rem;white-space:nowrap}
+.resources svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer{justify-content:flex-end;border-top:1px solid var(--subtle);margin-top:3rem;padding:1.75rem 0 3rem;color:var(--quiet);font-size:.9rem}
 footer a:last-child{color:inherit}
 @media(max-width:1090px){
@@ -146,7 +149,8 @@ footer a:last-child{color:inherit}
  .venue{font-size:.85rem;margin-bottom:.4rem}
  h3{font-size:1.02rem}
  .authors{font-size:.9rem}
- .resources{font-size:.9rem;gap:1.5rem}
+ .resources{font-size:.9rem;column-gap:1.25rem}
+ .resources a{min-height:2rem}
  footer{flex-wrap:wrap;gap:.7rem}
 }
 @media(max-width:584px){

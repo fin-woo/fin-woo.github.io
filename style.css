@@ -35,6 +35,9 @@ h2{font-size:1.37rem;line-height:1.38;font-weight:590;letter-spacing:-.032em}
 .identity p{font-size:.961rem;line-height:1.72;text-wrap:pretty}
 .identity .advisor{color:var(--quiet);font-size:.93rem}
 .identity a{font-weight:500}
+.affiliation .unist{color:#001B54;font-weight:660}
+.affiliation .lab{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+.affiliation .lab:hover{text-decoration-thickness:2px}
 .affiliation{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .47rem}
 .affiliation span{color:#a19ca3}
 .research{min-width:0}
@@ -71,8 +74,16 @@ li+li{margin-top:2.13rem}
 h3{font-size:1.068rem;font-weight:570;line-height:1.52;letter-spacing:-.02em}
 h3 a{color:inherit}
 h3 .term{white-space:nowrap}
-.venue{font-size:.923rem;line-height:1.73;color:var(--accent);font-weight:590}
+.venue{display:inline-block;font-size:.923rem;line-height:1.73;color:var(--accent);font-weight:590}
 .venue span{display:inline-block;font-weight:400;color:var(--quiet);margin-left:.17rem}
+.pub-type{display:inline-block;margin-right:.45rem;border-right:1px solid var(--subtle);padding-right:.72rem;color:var(--quiet);font-size:.7rem;font-weight:680;line-height:1.3;letter-spacing:.085em;text-transform:uppercase}
+.oral{display:inline-flex;margin-left:.42rem;align-items:center;gap:.25rem;border-radius:1rem;padding:.25rem .6rem .25rem .48rem;background:var(--accent);color:var(--paper,#fff);font-size:.78rem;line-height:1.2;font-weight:700;letter-spacing:.01em;vertical-align:middle}
+.oral svg{flex:none}
+@media(min-width:781px){
+ :root:not([data-layout=night]) #papers li{row-gap:.28rem}
+ :root:not([data-layout=night]) .pub-type{grid-column:2;margin-right:0;border:0;padding-right:0}
+ :root:not([data-layout=night]) .oral{display:flex;width:fit-content;margin:.35rem 0 0}
+}
 .authors{font-size:.916rem;color:var(--quiet);line-height:1.68;margin-top:.4rem;text-wrap:pretty}
 .authors strong{font-weight:560;color:var(--ink)}
 .resources{font-size:.872rem;font-weight:500;gap:1.3rem;margin-top:.49rem}
@@ -188,6 +199,7 @@ footer a:last-child{color:inherit}
 [data-layout=folio] :is(h1,h2,h3,.research>p) {font-family:var(--serif)}
 [data-layout=folio] li .experiment {grid-column:1/-1;margin:.85rem auto 0;width:min(100%,720px)}
 [data-layout=night] .logo .initial {color:#f5a9bf}
+[data-layout=night] .affiliation .unist {color:var(--ink)}
 [data-layout=night] li {display:block}
 [data-layout=night] .venue {margin-bottom:.36rem}
 @media(min-width:781px){

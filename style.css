@@ -68,7 +68,16 @@ h2{font-size:1.37rem;line-height:1.38;font-weight:590;letter-spacing:-.032em}
 #motion[data-running=true]:before{border:0;border-inline:2.5px solid currentColor;width:3px;height:11px}
 #motion:hover{text-decoration:underline;text-underline-offset:.22em}
 #hint{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-#papers{border-top:1px solid var(--subtle);padding-top:2.4rem}
+#news,#papers{border-top:1px solid var(--subtle);padding-top:2.4rem}
+#news{padding-bottom:2.15rem}
+#news dl{margin:1.35rem 0 0;font-size:.95rem;line-height:1.6}
+#news dl>div{display:grid;grid-template-columns:6.25rem minmax(0,1fr);gap:.44rem 1.25rem}
+#news dl>div+div{margin-top:1.25rem}
+#news dt{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
+#news dd{grid-column:2;margin:0;text-wrap:pretty}
+#news strong{color:var(--ink);font-weight:620}
+#news a{font-weight:600;text-decoration:underline;text-decoration-thickness:1px}
+#news a:hover{text-decoration-thickness:2px}
 ol{padding:0;list-style:none;margin-top:1.85rem}
 li{display:grid;grid-template-columns:8.3rem minmax(0,1fr);gap:1.48rem}
 li+li{margin-top:2.13rem}
@@ -101,15 +110,15 @@ footer a:last-child{color:inherit}
  .affiliation{gap:0 .33rem}
  li{grid-template-columns:7.35rem 1fr;gap:1.15rem}
 }
-/* Keep the research figure and publication list in the same reading column. */
+/* Keep research, news and publications in the same reading column. */
 @media(min-width:781px){
- :root:not([data-layout]) :is(.research,#papers,footer){max-width:38.5rem}
- :root:not([data-layout]) :is(#papers,footer){margin-inline-start:calc(var(--profile) + var(--space))}
+ :root:not([data-layout]) :is(.research,#news,#papers,footer){max-width:38.5rem}
+ :root:not([data-layout]) :is(#news,#papers,footer){margin-inline-start:calc(var(--profile) + var(--space))}
  :root:not([data-layout]) .experiment{margin-top:1.55rem}
  :root:not([data-layout]) .experiment canvas{height:179px}
  :root:not([data-layout]) .experiment figcaption{margin-top:.65rem}
  :root:not([data-layout]) #about{padding-bottom:2.45rem}
- :root:not([data-layout]) #papers{padding-top:2rem}
+ :root:not([data-layout]) :is(#news,#papers){padding-top:2rem}
  :root:not([data-layout]) ol{margin-top:1.62rem}
  :root:not([data-layout]) li+li{margin-top:1.85rem}
  :root:not([data-layout]) h3{font-size:1.035rem;line-height:1.46;text-wrap:balance}
@@ -143,7 +152,11 @@ footer a:last-child{color:inherit}
  .research>p{font-size:1rem;margin-top:.56rem;line-height:1.7}
  .experiment{margin-top:1.4rem}
  .experiment figcaption{gap:.8rem;margin-top:.65rem}
- #papers{padding-top:1.9rem}
+ #news,#papers{padding-top:1.9rem}
+ #news{padding-bottom:1.9rem}
+ #news dl{margin-top:1.1rem}
+ #news dl>div{grid-template-columns:minmax(0,1fr)}
+ #news dd{grid-column:1}
  ol{margin-top:1.5rem}
  li{display:block}
  .venue{font-size:.85rem;margin-bottom:.4rem}
@@ -202,7 +215,7 @@ footer a:last-child{color:inherit}
   color-scheme:light; background:white; border-radius:7px;
 }
 [data-layout] .experiment canvas {border-radius:7px}
-[data-layout=folio] header, [data-layout=folio] #papers {border-color:var(--ink)}
+[data-layout=folio] :is(header,#news,#papers) {border-color:var(--ink)}
 [data-layout=folio] header {border-bottom:1px solid var(--ink)}
 [data-layout=folio] .portrait {border-radius:2px}
 [data-layout=folio] :is(h1,h2,h3,.research>p) {font-family:var(--serif)}
@@ -225,6 +238,6 @@ footer a:last-child{color:inherit}
   [data-layout=folio] .research h2 {display:none}
   [data-layout=night] main {display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:6%;padding-top:2.25rem}
   [data-layout=night] .profile {grid-area:1/1/3/2;position:sticky;top:2rem;align-self:start}
-  [data-layout=night] .research, [data-layout=night] #papers {grid-column:2;min-width:0}
+  [data-layout=night] :is(.research,#news,#papers) {grid-column:2;min-width:0}
   [data-layout=night] .research {margin-bottom:2.8rem}
 }
